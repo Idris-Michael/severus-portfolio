@@ -161,9 +161,10 @@
                     <a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200 font-headline tracking-tighter uppercase text-xs" href="https://severus-six.vercel.app/" target="_blank">Live Portfolio</a>
                 </nav>
                 <div class="flex items-center gap-6">
-                    <button onclick="window.print()" class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-6 py-2 rounded font-headline font-bold text-xs tracking-tighter uppercase active:scale-95 transition-all duration-200 cursor-pointer">
+                    <a href="/cv/Idris-Michael-Bakare-CV.docx" download class="text-on-surface-variant hover:text-primary font-headline font-bold text-xs tracking-tighter uppercase transition-colors">Word</a>
+                    <a href="/cv/Idris-Michael-Bakare-CV.pdf" target="_blank" rel="noopener" class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-6 py-2 rounded font-headline font-bold text-xs tracking-tighter uppercase active:scale-95 transition-all duration-200 cursor-pointer">
                         Download PDF
-                    </button>
+                    </a>
                 </div>
             </div>
         </header>
@@ -176,9 +177,10 @@
                 </h1>
             </div>
             <div class="text-right flex flex-col gap-1 font-headline text-xs text-secondary-dim tracking-widest uppercase">
-                <p>London, UK | Idris.Bakare92@outlook.com</p>
-                <p>severus-six.vercel.app</p>
-                <p>linkedin.com/in/idrisbakare</p>
+                <p>London, UK | <a href="mailto:Idris.Bakare92@outlook.com" class="hover:text-primary">Idris.Bakare92@outlook.com</a></p>
+                <p><a href="https://www.linkedin.com/in/idrisbakare" target="_blank" rel="noopener" class="hover:text-primary">linkedin.com/in/idrisbakare</a></p>
+                <p><a href="https://github.com/Idris-Michael" target="_blank" rel="noopener" class="hover:text-primary">github.com/Idris-Michael</a></p>
+                <p class="text-primary">AI Automation Engineer · Agentic AI · GTM Engineering</p>
             </div>
         </section>
 
@@ -193,10 +195,13 @@
                     <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
                     <h3 class="font-headline text-[10px] font-bold tracking-[0.2em] uppercase text-secondary-dim mb-4 relative z-10">Professional Summary</h3>
                     <p class="text-lg text-primary font-body italic leading-relaxed relative z-10 mb-4">
-                        "I build AI automation and agent systems that people can trust to run: multi-agent orchestration, retrieval, workflow automation, and the approval gates that keep a person in charge of anything that matters."
+                        "I design, build and run agentic AI systems with the controls an enterprise expects: least-privilege tool access, signed human approvals, audit logs, evaluation sets, CI/CD and infrastructure as code."
+                    </p>
+                    <p class="text-[12px] text-on-surface-variant font-body leading-relaxed relative z-10 mb-3">
+                        I built and operate an enterprise agent operations platform with 29 role-scoped agents and 169 tools, a 45-connector integration registry, and a mission-control console that compares nine AI platforms, from Amazon Bedrock AgentCore and Microsoft Copilot Studio with Foundry to Google Vertex AI, CrewAI and LangGraph, on the same reference workflows. On the go-to-market side I work in HubSpot, GA4, Google Tag Manager, Google Ads and n8n, and build AI outreach that only cites verified results.
                     </p>
                     <p class="text-[12px] text-on-surface-variant font-body leading-relaxed relative z-10">
-                        I started in customer-facing roles at Vodafone and Carphone Warehouse, then spent four years at Zenith Banking Group redesigning mobile banking journeys and building a shared React component library. That shapes how I work: I start from the person who has to use the system, measure before I claim anything, and publish the code. Five of my systems are open source, with the tests and numbers behind them.
+                        I started in customer-facing roles at Vodafone and Carphone Warehouse, then spent four years at Zenith Banking Group redesigning mobile banking journeys and building a shared React component library. That shapes how I work: start from the person who has to use the system, measure before claiming anything, and publish the code. Nine of my systems are open source, with the tests and numbers behind them. Nominee, AI Next Awards Dubai (automation category).
                     </p>
                 </div>
 
@@ -206,6 +211,13 @@
                     <h3 class="font-headline text-[10px] font-bold tracking-[0.2em] uppercase text-secondary-dim mb-6 relative z-10">Key Projects & Portfolio</h3>
                     
                     <div class="space-y-4 relative z-10">
+                        <!-- Platform -->
+                        <div class="bg-surface-container p-5 rounded-2xl border-l-4 border-primary hover:bg-surface-container-high transition-colors">
+                            <h4 class="font-headline text-sm font-bold tracking-tight text-on-surface"><a href="https://github.com/Idris-Michael/hermes-os" class="hover:underline">Enterprise Agent Operations Platform (Hermes OS)</a> <span class="font-body font-normal text-[10px] text-secondary-dim">in daily use · public edition on GitHub</span></h4>
+                            <p class="font-headline text-[10px] text-primary italic mt-1 mb-2">Stack: TypeScript · Node.js · React 19 · React Flow · SQLite · Claude · Ollama · MCP · n8n</p>
+                            <p class="text-[11px] text-on-surface-variant font-body leading-relaxed">A central orchestrator dispatching 169 tools to 29 role-scoped agents, each with its own model, tool allowlist and fallback chain, with loop guardrails, token budgets and run traces. A mission-control console covers a live operations map, a 46-tool GTM engineering stack across nine stages and nine AI platforms compared on six reference workflows; controls are live only where an API exists, approvals stream live, and any play can be dry-run before anything is connected. 45-connector registry, 219 documented workflows for seven industries, hybrid retrieval over 9,600+ documents, HMAC-signed phone approvals, CSRF and origin checks, 48 test suites and 153 browser checks.</p>
+                        </div>
+
                         <!-- Project 0d: open source -->
                         <div class="bg-surface-container p-5 rounded-2xl border-l-4 border-primary hover:bg-surface-container-high transition-colors">
                             <h4 class="font-headline text-sm font-bold tracking-tight text-on-surface"><a href="https://github.com/Idris-Michael/support-knowledge-assistant" class="hover:underline">Support Knowledge Assistant</a> <span class="font-body font-normal text-[10px] text-secondary-dim">open source</span></h4>
@@ -252,40 +264,6 @@
                             </ul>
                         </div>
 
-                        <!-- Project 1 -->
-                        <div class="bg-surface-container p-5 rounded-2xl border-l-4 border-primary hover:bg-surface-container-high transition-colors">
-                            <h4 class="font-headline text-sm font-bold tracking-tight text-on-surface">Mount Severus OS</h4>
-                            <p class="font-headline text-[10px] text-primary italic mt-1 mb-2">Stack: Claude API · TypeScript · SQLite · Vite · Obsidian</p>
-                            <p class="text-[11px] text-on-surface-variant font-body leading-relaxed">Production Claude-powered agentic operating system — the operational core of Severus Connects. Features an 8-panel dashboard with live SQLite backend, Obsidian vault integration, and real-time CLI streaming. Used daily to manage clients, agents, and automation pipelines.</p>
-                        </div>
-                        
-                        <!-- Project 2 -->
-                        <div class="bg-surface-container p-5 rounded-2xl border-l-4 border-primary hover:bg-surface-container-high transition-colors">
-                            <h4 class="font-headline text-sm font-bold tracking-tight text-on-surface">Severus Connects Multi-Agent Pipeline</h4>
-                            <p class="font-headline text-[10px] text-primary italic mt-1 mb-2">Stack: 8 agents · n8n · claude-mem · Claude API · MCP</p>
-                            <p class="text-[11px] text-on-surface-variant font-body leading-relaxed">Tiered multi-agent orchestration system with permission-governed controls and persistent cross-session memory via claude-mem. Eight specialised agents cover intake, analytics, ads, reporting, and outreach — running autonomously with human-in-the-loop approval gates and full audit logging.</p>
-                        </div>
-
-                        <!-- Project 3 -->
-                        <div class="bg-surface-container p-5 rounded-2xl border-l-4 border-primary hover:bg-surface-container-high transition-colors">
-                            <h4 class="font-headline text-sm font-bold tracking-tight text-on-surface">Upwork GA4 Delivery System</h4>
-                            <p class="font-headline text-[10px] text-primary italic mt-1 mb-2">Stack: GA4 · Google Tag Manager · n8n · Claude</p>
-                            <p class="text-[11px] text-on-surface-variant font-body leading-relaxed">Structured 5-phase analytics delivery framework (intake → audit → setup → verify → handoff) for live clients. GA4 attribution, event tracking, and conversion setup delivered consistently with full handoff documentation.</p>
-                        </div>
-
-                        <!-- Project 4 -->
-                        <div class="bg-surface-container p-5 rounded-2xl border-l-4 border-primary hover:bg-surface-container-high transition-colors">
-                            <h4 class="font-headline text-sm font-bold tracking-tight text-on-surface">CodeCraftHub</h4>
-                            <p class="font-headline text-[10px] text-primary italic mt-1 mb-2">Stack: Python · Django · Tailwind · Vercel</p>
-                            <p class="text-[11px] text-on-surface-variant font-body leading-relaxed">Python learning platform built to make programming education accessible through structured, project-based curriculum — guiding beginners from fundamentals to deployable applications.</p>
-                        </div>
-
-                        <!-- Project 5 -->
-                        <div class="bg-surface-container p-5 rounded-2xl border-l-4 border-primary hover:bg-surface-container-high transition-colors">
-                            <h4 class="font-headline text-sm font-bold tracking-tight text-on-surface">Design System Architecture</h4>
-                            <p class="font-headline text-[10px] text-primary italic mt-1 mb-2">Stack: Antigravity · Claude Code · Figma · React · Next.js · Tailwind</p>
-                            <p class="text-[11px] text-on-surface-variant font-body leading-relaxed">Full design system delivery: component library, spacing/token system, and documentation — shipped to Vercel as part of Severus Connects client engagements. Lighthouse green, WCAG 2.1 compliant.</p>
-                        </div>
                     </div>
                 </div>
 
@@ -299,42 +277,40 @@
                         <div class="bg-surface-container p-6 rounded-2xl border border-transparent hover:border-surface-variant transition-colors flex flex-col gap-2">
                             <div class="flex justify-between items-start">
                                 <div>
-                                    <h4 class="font-headline text-lg font-bold tracking-tight text-on-surface">Founder & AI Agentic OS Architect</h4>
-                                    <p class="font-headline text-xs text-primary uppercase tracking-wider mt-1">Severus Connects | London</p>
+                                    <h4 class="font-headline text-lg font-bold tracking-tight text-on-surface">AI Automation Engineer & Founder</h4>
+                                    <p class="font-headline text-xs text-primary uppercase tracking-wider mt-1">Severus Connects | London / Remote</p>
                                 </div>
                                 <span class="font-headline text-[10px] text-on-surface-variant py-1 px-3 bg-surface-container-highest uppercase tracking-wider rounded-full whitespace-nowrap">2024 — Present</span>
                             </div>
                             <ul class="list-disc pl-5 text-[11px] text-on-surface-variant font-body leading-relaxed mt-4 space-y-2 marker:text-primary/50">
-                                <li>Architected and shipped Mount Severus OS — an 8-panel Claude-powered dashboard with live SQLite backend, Obsidian vault integration, and real-time CLI streaming.</li>
-                                <li>Built a multi-agent system with tiered permission controls, persistent cross-session memory (claude-mem), and 8 specialised agents handling intake, analytics, ads, reporting, and outreach.</li>
-                                <li>Deployed n8n automation pipelines for lead capture, client onboarding, GA4 setup, weekly reporting, and proposal generation.</li>
-                                <li>Delivered GA4 setup and conversion tracking for clients via a structured 5-phase framework: intake → audit → setup → verify → handoff.</li>
-                                <li>Architected a custom AI Agentic OS: Hermes Gateway (central orchestrator) + OpenClaw (whitelisted research agent) + OpenSwarm (multi-model coordinator supporting Claude, GPT, and local LLMs), with a three-layer persistent memory stack — 95.2% retrieval accuracy across 43 MCP tools.</li>
-                                <li>Built and deployed 9 production n8n automation workflows covering lead capture, client onboarding, GA4 reporting, proposal generation, invoice dispatch, and a Mon/Wed/Fri LinkedIn content pipeline — all running autonomously without human intervention.</li>
-                                <li>Designed and shipped an AI Brand Kit Generator: full brand identity (logo, colour system, typography, copy) from brief to delivery in a single Claude API-powered workflow.</li>
-                                <li>Built production Claude API systems: Hermes-powered onboarding chatbot, brand kit generator, and Hermes Gateway orchestration layer — with WHITELIST permission governance, audit logging, and human-in-the-loop approval gates.</li>
-                                <li>Deliver Design System Architecture using Antigravity + Claude Code + Figma; full React/Next.js/Tailwind component libraries shipped to Vercel, Lighthouse green, WCAG 2.1 compliant.</li>
-                                <li>Serve funded founders and technical operators as a strategic AI consultant — AI solution architecture sprints, tech roadmaps, and LLM stack recommendations using Claude, NotebookLM, and OpenRouter.</li>
-                                <li>Triple-certified Google AI specialist (Performance Ads, Shopping Ads, Analytics); managed multi-brand Google Ads campaigns delivering consistent ROAS improvement within first 30 days of engagement.</li>
+                                <li>Architected an enterprise agent operations platform (TypeScript, Node.js, React): a central orchestrator dispatching 169 tools to 29 role-scoped agents, each with its own model, tool allowlist and fallback chain, with loop guardrails, per-task token budgets and full run traces.</li>
+                                <li>Built a mission-control console (React Flow, server-sent events) over a live operations map, a 46-tool GTM engineering stack and nine AI platforms (Bedrock AgentCore, Copilot Studio with Foundry, Vertex AI ADK, CrewAI, LangGraph, OpenAI and Claude agent SDKs, n8n) compared on six reference workflows.</li>
+                                <li>Designed a 45-connector integration registry (28 with a verified MCP server) and documented 219 automation workflows for seven industry operating models, including construction and IT services on Microsoft 365 and property on Google Workspace.</li>
+                                <li>Implemented defence in depth: HMAC-signed approval cards on mobile so nothing client-facing ships without sign-off, CSRF origin checks, localhost-only binding by default, rate limits and security headers; verified by 48 test suites and 153 browser end-to-end checks.</li>
+                                <li>Shipped hybrid retrieval (sqlite-vec plus FTS5, reciprocal rank fusion) over 9,600+ documents, with prompt caching and per-call usage telemetry.</li>
+                                <li>Built a cost-aware model gateway across Anthropic, OpenRouter, Google Gemini, xAI, Groq and local Ollama; simple work stays on free local models and chat falls back to them when a provider fails.</li>
+                                <li>Deployed n8n pipelines for lead capture, onboarding, GA4 set-up, weekly reporting and proposals; a lead-qualification agent with code-enforced scoring; and a client stage gate from intake to invoice with every outgoing document approved by a person.</li>
+                                <li>Wrote a custom MCP server for image and video generation, connected agents to n8n, Obsidian and NotebookLM, and automated on-demand A100 GPU provisioning and teardown.</li>
+                                <li>Delivered automation, analytics and paid media work for clients who trust me with live accounts; raised up to £20k in funding.</li>
                             </ul>
                         </div>
 
                         <!-- Previous Roles Condensed -->
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-surface-container-highest mt-6">
                             <div class="bg-surface-container p-4 rounded-xl border border-transparent hover:border-surface-variant transition-colors">
-                                <h5 class="font-headline text-sm font-bold text-on-surface">Associate UX</h5>
-                                <p class="text-[10px] text-primary uppercase mt-1 tracking-wider">Zenith Banking · 2019–2023</p>
-                                <p class="text-[10px] text-on-surface-variant font-body leading-relaxed mt-2">Led end-to-end UX redesigns and managed wealth platforms in a regulated financial environment.</p>
+                                <h5 class="font-headline text-sm font-bold text-on-surface">Associate</h5>
+                                <p class="text-[10px] text-primary uppercase mt-1 tracking-wider">Zenith Banking Group · 2019–2023</p>
+                                <p class="text-[10px] text-on-surface-variant font-body leading-relaxed mt-2">Redesigned mobile banking journeys within backend and regulatory constraints to increase onboarding; built a unified React component library.</p>
                             </div>
                             <div class="bg-surface-container p-4 rounded-xl border border-transparent hover:border-surface-variant transition-colors">
-                                <h5 class="font-headline text-sm font-bold text-on-surface">UI Designer</h5>
-                                <p class="text-[10px] text-primary uppercase mt-1 tracking-wider">Carphone Warehouse · 2017–2019</p>
-                                <p class="text-[10px] text-on-surface-variant font-body leading-relaxed mt-2">Crafted responsive e-commerce layouts and user interfaces for high-traffic retail digital touchpoints.</p>
+                                <h5 class="font-headline text-sm font-bold text-on-surface">Assistant Manager</h5>
+                                <p class="text-[10px] text-primary uppercase mt-1 tracking-wider">Carphone Warehouse</p>
+                                <p class="text-[10px] text-on-surface-variant font-body leading-relaxed mt-2">Customer-facing retail management.</p>
                             </div>
                             <div class="bg-surface-container p-4 rounded-xl border border-transparent hover:border-surface-variant transition-colors">
-                                <h5 class="font-headline text-sm font-bold text-on-surface">Junior Designer</h5>
-                                <p class="text-[10px] text-primary uppercase mt-1 tracking-wider">Vodafone · 2015–2017</p>
-                                <p class="text-[10px] text-on-surface-variant font-body leading-relaxed mt-2">Supported senior design teams in producing digital assets, customer portals, and brand identity systems.</p>
+                                <h5 class="font-headline text-sm font-bold text-on-surface">Business Adviser</h5>
+                                <p class="text-[10px] text-primary uppercase mt-1 tracking-wider">Vodafone</p>
+                                <p class="text-[10px] text-on-surface-variant font-body leading-relaxed mt-2">Customer-facing business sales and advice.</p>
                             </div>
                         </div>
                     </div>
@@ -351,24 +327,32 @@
                     
                     <div class="space-y-4 relative z-10">
                         <div>
-                            <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface mb-1">AI & Automation:</h4>
-                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">Hermes Gateway · OpenClaw · OpenSwarm · Claude API · Claude Code · Multi-Agent Orchestration · AgentMemory · MCP · n8n · SQLite · OpenRouter · NotebookLM · Ollama · Hermes3 · Gemma · Smithery CLI · Prompt Engineering · Conversational Design · Agent Permission Governance</p>
+                            <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface mb-1">Agentic AI & LLMs:</h4>
+                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">AI agents · multi-agent orchestration · LangGraph · LangChain · Model Context Protocol (MCP) · tool calling · RAG · hybrid search (pgvector, sqlite-vec, FTS5) · human-in-the-loop approval · prompt engineering · prompt caching · model routing · Claude API · Claude Code · OpenRouter · Ollama</p>
                         </div>
                         <div>
-                            <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface mb-1">Development:</h4>
-                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">React 18 · Next.js · TypeScript · Tailwind CSS · Shadcn/ui · Framer Motion · Node.js · Git · Vite · Vercel</p>
+                            <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface mb-1">Enterprise AI platforms:</h4>
+                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">Microsoft Copilot Studio (AB-620 candidate) · Azure AI Search and Bedrock Knowledge Bases adapters · reference architectures across Bedrock AgentCore, Microsoft Foundry, Vertex AI ADK, CrewAI, LangGraph, OpenAI Agents SDK and Claude Agent SDK</p>
                         </div>
                         <div>
-                            <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface mb-1">Design & UX:</h4>
-                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">Figma · Design Systems · UX Research · Wireframing · Prototyping · WCAG 2.1 · Framer · Antigravity</p>
+                            <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface mb-1">Evaluation & responsible AI:</h4>
+                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">Gold evaluation sets fixed before the code · held-out benchmarks · refusal testing · hallucination controls · guardrails · red-team attack suites · run tracing</p>
                         </div>
                         <div>
-                            <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface mb-1">Growth & Ads:</h4>
-                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">Google Ads (AI-Powered) · Performance Max · Shopping Ads · GA4 · Attribution Modelling · A/B Testing</p>
+                            <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface mb-1">GTM engineering & RevOps:</h4>
+                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">HubSpot CRM API · lead scoring and routing · enrichment waterfalls · GA4 (incl. server-side) · Google Tag Manager · Consent Mode v2 · Meta Pixel · Google Ads (Performance Max, Shopping) · attribution · n8n</p>
                         </div>
                         <div>
-                            <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface mb-1">Strategy:</h4>
-                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">IBM Enterprise Design Thinking · AI Solution Architecture · Agile · Client Discovery · Prompt Engineering</p>
+                            <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface mb-1">Engineering:</h4>
+                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">Python · TypeScript · Node.js · FastAPI · React 19 · Vite · React Flow · PostgreSQL · SQLite · REST · SSE · Pydantic · Zod · pytest · Vitest · Playwright</p>
+                        </div>
+                        <div>
+                            <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface mb-1">Cloud, DevOps & security:</h4>
+                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">Docker · Terraform (Azure, AWS) · GitHub Actions CI/CD · Semgrep · Gitleaks · Dependabot · Vercel · PM2 · JWT scopes · HMAC signing · role-based access in SQL · SSRF and CSRF protection · audit logs</p>
+                        </div>
+                        <div>
+                            <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface mb-1">Design & delivery:</h4>
+                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">Figma · design systems · WCAG 2.1 AA · ADRs · security questionnaires · IBM Enterprise Design Thinking · client discovery</p>
                         </div>
                     </div>
                 </div>
@@ -379,6 +363,14 @@
                     <h3 class="font-headline text-[10px] font-bold tracking-[0.2em] uppercase text-secondary-dim mb-4 relative z-10">Education & Certifications</h3>
                     
                     <div class="space-y-4 relative z-10">
+                        <div class="border-l-2 border-primary/30 pl-3">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface">Microsoft</h4>
+                                <span class="font-headline text-[9px] text-secondary-dim italic whitespace-nowrap ml-2">Dec 2026</span>
+                            </div>
+                            <p class="text-[10px] text-on-surface-variant font-body mt-1">AI Agent Builder Associate (AB-620): exam booked</p>
+                        </div>
+
                         <div class="border-l-2 border-primary/30 pl-3">
                             <div class="flex justify-between items-start">
                                 <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface">Google / Coursera</h4>
