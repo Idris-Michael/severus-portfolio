@@ -1,11 +1,12 @@
 import { WorldNav, WorldFooter, SectionHead } from './chrome';
 import { Reveal } from './Reveal';
+import { ToolchainSection, EvalsSection, GuardrailsSection, MethodsSection } from './EngineeringSections';
 
 const ACCENT = 'var(--accent)';
 
 const STACK = [
-  { title: 'Hermes OS', tag: 'Multi-agent OS', desc: 'A custom operating system for an AI-run agency: agents, memory, permissions, telemetry on one surface.', href: '/demos/mission-control.html', cta: 'Open Mission Control' },
-  { title: 'RAG Memory System', tag: 'RAG · LangChain · ChromaDB', desc: 'Obsidian vault → LangChain chunker → ChromaDB vector store → semantic retrieval → Claude context injection. 312 notes, 18k chunks, 1536-dimensional embeddings.', href: '/demos/rag-memory.html', cta: 'Inspect pipeline' },
+  { title: 'Hermes OS', tag: 'Agent operations platform', desc: 'The platform I run my practice on: 34 role-scoped agents and 169 tools, each agent with its own model, tool allowlist and fallback chain, plus approvals, run traces and eval gates.', href: '/demos/mission-control.html', cta: 'Open Mission Control' },
+  { title: 'Hybrid Retrieval', tag: 'RAG · sqlite-vec · FTS5', desc: 'Vector and keyword search fused with reciprocal rank fusion over 9,600+ documents, split into knowledge vaults so each agent searches only what its role allows. The demo shows the earlier LangChain and ChromaDB version.', href: '/demos/rag-memory.html', cta: 'Inspect pipeline' },
   { title: 'Docker Infrastructure', tag: 'DevOps · Containers', desc: '4-service containerised stack: hermes-hub (Node 22), severus-social (tsx), supertonic (Python TTS), seedance (UGC). Bridge network, named volumes.', href: '/demos/docker-infra.html', cta: 'View topology' },
   { title: 'Dual-LLM Contract Review', tag: 'AI Product', desc: 'Two frontier models read a contract in parallel; agreement builds confidence, divergence flags risk.', href: '/demos/portswigger.html', cta: 'Open demo' },
 ];
@@ -41,6 +42,9 @@ export function BackendWorld({ onSwitch }: { onSwitch?: () => void }) {
         onSwitch={onSwitch}
         links={[
           { href: '#stack', label: 'Stack' },
+          { href: '#evals', label: 'Evals' },
+          { href: '#guardrails', label: 'Guardrails' },
+          { href: '#methods', label: 'Methods' },
           { href: '#systems', label: 'Systems' },
           { href: '#demos', label: 'Demos' },
           { href: '#videos', label: 'Videos' },
@@ -88,6 +92,11 @@ export function BackendWorld({ onSwitch }: { onSwitch?: () => void }) {
           ))}
         </div>
       </section>
+
+      <ToolchainSection />
+      <EvalsSection />
+      <GuardrailsSection />
+      <MethodsSection />
 
       {/* SYSTEMS — Architecture Visualiser (kept) */}
       <section id="systems" className="px-6 md:px-12 py-24 max-w-7xl mx-auto w-full">

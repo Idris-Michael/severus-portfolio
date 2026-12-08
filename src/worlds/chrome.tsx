@@ -143,14 +143,14 @@ export function WorldFooter() {
 }
 
 /** Section heading block. */
-export function SectionHead({ kicker, title, lead }: { kicker: string; title: string; lead?: string }) {
+export function SectionHead({ kicker, title, lead, id }: { kicker: string; title: string; lead?: string; id?: string }) {
   return (
     <Reveal className="mb-12">
       <div className="font-mono text-[11px] tracking-[0.3em] uppercase mb-4 flex items-center gap-3" style={{ color: 'var(--accent)' }}>
         <span className="w-6 h-px" style={{ background: 'var(--accent)' }} />
         {kicker}
       </div>
-      <h2 className="font-serif text-4xl md:text-6xl leading-[1.02] tracking-tight" style={{ color: 'var(--fg)' }}>{title}</h2>
+      <h2 id={id} className="font-serif text-4xl md:text-6xl leading-[1.02] tracking-tight" style={{ color: 'var(--fg)' }}>{title}</h2>
       {lead && <p className="mt-5 max-w-2xl text-base md:text-lg" style={{ color: 'var(--muted)' }}>{lead}</p>}
     </Reveal>
   );
