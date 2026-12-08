@@ -117,7 +117,7 @@ export function FrontendWorld({ onSwitch }: { onSwitch?: () => void }) {
           <a href="#demos" data-magnetic className="hover-target inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold" style={{ background: ACCENT, color: 'oklch(98% 0.003 80)' }}>
             See the work <span aria-hidden="true">→</span>
           </a>
-          <a href="https://8f0385f1-idris-michael-bakare-digital-cv-portfolio.netlify.app/" target="_blank" rel="noreferrer" data-magnetic className="hover-target inline-flex items-center px-7 py-3.5 rounded-full text-sm font-semibold" style={{ color: 'var(--fg)', border: '1px solid var(--line)' }}>
+          <a href="/cv.html" target="_blank" rel="noreferrer" data-magnetic className="hover-target inline-flex items-center px-7 py-3.5 rounded-full text-sm font-semibold" style={{ color: 'var(--fg)', border: '1px solid var(--line)' }}>
             View CV
           </a>
         </Reveal>

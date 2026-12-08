@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>RAG Memory Architecture — Idris Bakare</title>
+<title>Hybrid Retrieval Architecture — Idris Bakare</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -110,14 +110,14 @@ svg.pipeline{position:absolute;inset:0;width:100%;height:100%}
     <div style="display:flex;align-items:center">
       <a class="back" href="/">← Portfolio</a>
       <span class="sep">|</span>
-      <span class="ttitle">RAG Memory Architecture</span>
+      <span class="ttitle">Hybrid Retrieval Architecture</span>
     </div>
     <div class="topbar-right">
       <span class="badge">RAG</span>
-      <span class="badge">LangChain</span>
-      <span class="badge">Obsidian</span>
-      <span class="badge">NotebookLM</span>
-      <span class="badge v">Vector Memory</span>
+      <span class="badge">sqlite-vec</span>
+      <span class="badge">FTS5</span>
+      <span class="badge">RRF</span>
+      <span class="badge v">Vault-scoped</span>
     </div>
   </div>
 
@@ -128,31 +128,31 @@ svg.pipeline{position:absolute;inset:0;width:100%;height:100%}
       <div class="sb-label">Architecture Layers</div>
       <div class="layer-item active" onclick="focusLayer('ingest',this)" id="li-ingest">
         <div class="li-name">1 · Ingestion</div>
-        <div class="li-sub">Obsidian → Chunks</div>
+        <div class="li-sub">Vault + memory → chunks</div>
       </div>
       <div class="layer-item" onclick="focusLayer('embed',this)" id="li-embed">
-        <div class="li-name">2 · Embedding</div>
-        <div class="li-sub">Vectors → Store</div>
+        <div class="li-name">2 · Indexing</div>
+        <div class="li-sub">Local embeddings → SQLite</div>
       </div>
       <div class="layer-item" onclick="focusLayer('retrieve',this)" id="li-retrieve">
-        <div class="li-name">3 · Retrieval</div>
-        <div class="li-sub">Semantic search</div>
+        <div class="li-name">3 · Hybrid retrieval</div>
+        <div class="li-sub">BM25 + vectors → RRF</div>
+      </div>
+      <div class="layer-item" onclick="focusLayer('scope',this)" id="li-scope">
+        <div class="li-name">4 · Scoping</div>
+        <div class="li-sub">Per-caller vault filter</div>
       </div>
       <div class="layer-item" onclick="focusLayer('augment',this)" id="li-augment">
-        <div class="li-name">4 · Augmentation</div>
-        <div class="li-sub">Context injection</div>
+        <div class="li-name">5 · Augmentation</div>
+        <div class="li-sub">Budget → user turn</div>
       </div>
       <div class="layer-item" onclick="focusLayer('generate',this)" id="li-generate">
-        <div class="li-name">5 · Generation</div>
-        <div class="li-sub">LLM response</div>
+        <div class="li-name">6 · Generation</div>
+        <div class="li-sub">Model gateway · NotebookLM</div>
       </div>
-      <div class="layer-item" onclick="focusLayer('memory',this)" id="li-memory">
-        <div class="li-name">Memory Plane</div>
-        <div class="li-sub">Constellation view</div>
-      </div>
-      <div class="layer-item" onclick="focusLayer('notebooklm',this)" id="li-notebooklm">
-        <div class="li-name">NotebookLM</div>
-        <div class="li-sub">Research pipeline</div>
+      <div class="layer-item" onclick="focusLayer('eval',this)" id="li-eval">
+        <div class="li-name">7 · Evaluation</div>
+        <div class="li-sub">Gold set as a gate</div>
       </div>
     </div>
 
@@ -174,10 +174,10 @@ svg.pipeline{position:absolute;inset:0;width:100%;height:100%}
 
     <!-- RIGHT: Query simulator + details -->
     <div class="right">
-      <div class="rp-label">Semantic Search Simulator</div>
+      <div class="rp-label">Search Simulator</div>
 
       <div class="query-box">
-        <div class="qb-header">Query vault</div>
+        <div class="qb-header">Query vault · illustrative results, the live index is private</div>
         <div class="qb-input-wrap">
           <input class="qb-input" id="queryInput" placeholder="ask anything…" onkeydown="if(event.key==='Enter')runQuery()"/>
           <button class="qb-btn" onclick="runQuery()">Search</button>
@@ -185,98 +185,96 @@ svg.pipeline{position:absolute;inset:0;width:100%;height:100%}
         <div class="qb-results" id="queryResults"></div>
       </div>
 
-      <div class="rp-label">Vault Stats</div>
+      <div class="rp-label">Live Index (8 Dec 2026)</div>
       <div class="stat-row">
-        <div class="stat"><div class="stat-val" style="color:var(--violet)">312</div><div class="stat-label">Notes</div></div>
-        <div class="stat"><div class="stat-val" style="color:var(--indigo)">18k</div><div class="stat-label">Chunks</div></div>
-        <div class="stat"><div class="stat-val" style="color:var(--teal)">1536</div><div class="stat-label">Dimensions</div></div>
-        <div class="stat"><div class="stat-val" style="color:var(--green)">47</div><div class="stat-label">Runs logged</div></div>
+        <div class="stat"><div class="stat-val" style="color:var(--violet)">9,689</div><div class="stat-label">Documents</div></div>
+        <div class="stat"><div class="stat-val" style="color:var(--indigo)">35,656</div><div class="stat-label">Chunks</div></div>
+        <div class="stat"><div class="stat-val" style="color:var(--teal)">768</div><div class="stat-label">Dimensions</div></div>
+        <div class="stat"><div class="stat-val" style="color:var(--green)">0.82</div><div class="stat-label">Recall@6</div></div>
       </div>
 
       <div class="rp-label">Tech Stack</div>
       <div class="chip-list">
-        <span class="chip chip-v">Obsidian MCP</span>
-        <span class="chip chip-i">LangChain</span>
-        <span class="chip chip-t">ChromaDB</span>
-        <span class="chip chip-p">NotebookLM</span>
-        <span class="chip chip-v">Claude API</span>
-        <span class="chip chip-i">text-embedding-3</span>
+        <span class="chip chip-v">Obsidian</span>
         <span class="chip chip-t">SQLite</span>
-        <span class="chip chip-p">n8n</span>
-        <span class="chip chip-v">React + Three.js</span>
+        <span class="chip chip-i">sqlite-vec</span>
+        <span class="chip chip-p">FTS5 (BM25)</span>
+        <span class="chip chip-v">Reciprocal rank fusion</span>
+        <span class="chip chip-t">Ollama · nomic-embed-text</span>
+        <span class="chip chip-i">OpenRouter fallback</span>
+        <span class="chip chip-p">Claude</span>
+        <span class="chip chip-v">NotebookLM</span>
+        <span class="chip chip-t">promptfoo</span>
       </div>
 
       <div class="rp-label">Pipeline Steps</div>
       <div class="flow-steps">
-        <div class="fs"><span class="fs-num">01</span><div><div class="fs-title">Obsidian Vault Sync</div><div class="fs-body">725 markdown notes auto-indexed. Tags, frontmatter, backlinks preserved as metadata.</div></div></div>
-        <div class="fs"><span class="fs-num">02</span><div><div class="fs-title">Chunk + Embed</div><div class="fs-body">512-token chunks with 64-token overlap. OpenAI text-embedding-3-small (1536d). ChromaDB local store.</div></div></div>
-        <div class="fs"><span class="fs-num">03</span><div><div class="fs-title">Semantic Retrieval</div><div class="fs-body">Cosine similarity top-k=5. Reranking via cross-encoder. Returns chunks + source note + confidence.</div></div></div>
-        <div class="fs"><span class="fs-num">04</span><div><div class="fs-title">Context Injection</div><div class="fs-body">Retrieved chunks injected into system prompt. LangChain ConversationBufferMemory maintains thread.</div></div></div>
-        <div class="fs"><span class="fs-num">05</span><div><div class="fs-title">Claude Generation</div><div class="fs-body">claude-haiku-4-5 reasons over context. Output stored back to vault as a linked note.</div></div></div>
-        <div class="fs"><span class="fs-num">06</span><div><div class="fs-title">NotebookLM Synthesis</div><div class="fs-body">Selected vault notes → NotebookLM → audio briefing, slide deck, or mind map artifact.</div></div></div>
+        <div class="fs"><span class="fs-num">01</span><div><div class="fs-title">Incremental indexing</div><div class="fs-body">Every 15 minutes. Unchanged files (same modified time and SHA-1) are skipped, so only edited notes are re-embedded.</div></div></div>
+        <div class="fs"><span class="fs-num">02</span><div><div class="fs-title">Heading-aware chunks</div><div class="fs-body">Split on markdown headings, small sections merged, long ones windowed at ~750 tokens with ~80 tokens of overlap.</div></div></div>
+        <div class="fs"><span class="fs-num">03</span><div><div class="fs-title">Local-first embeddings</div><div class="fs-body">nomic-embed-text on Ollama first; text-embedding-3-small through OpenRouter as fallback, both at 768 dimensions.</div></div></div>
+        <div class="fs"><span class="fs-num">04</span><div><div class="fs-title">Hybrid search, fused</div><div class="fs-body">BM25 and vector search return 30 candidates each, scoped to the caller's vault, fused with RRF (k = 60) and weighted towards curated notes.</div></div></div>
+        <div class="fs"><span class="fs-num">05</span><div><div class="fs-title">Cache-safe injection</div><div class="fs-body">At most 2 chunks per note, trimmed to a token budget, appended to the user turn with [n] citations so the cached prompt prefix stays intact.</div></div></div>
+        <div class="fs"><span class="fs-num">06</span><div><div class="fs-title">Evaluated before release</div><div class="fs-body">50-query gold set: recall@6 0.82, zero cross-vault leakage. Gate: recall ≥ 0.8 and no leaks.</div></div></div>
       </div>
     </div>
   </div>
 
   <div class="bottombar">
     <span><span class="bd"></span><span id="statusText">Click any node to inspect · Click layer buttons to focus pipeline</span></span>
-    <span>RAG · LangChain · ChromaDB · Obsidian MCP · NotebookLM · Claude API</span>
+    <span>Hybrid RAG · sqlite-vec · FTS5 · RRF · Ollama · Claude · NotebookLM</span>
   </div>
 </div>
 
 <script>
 const NODES = [
-  // Row 1: Sources
-  {id:'vault',label:'Obsidian Vault',sub:'725 notes · MCP',x:80,y:80,w:140,h:52,fill:'rgba(167,139,250,.12)',stroke:'#a78bfa',layer:'ingest',
-    desc:'The primary knowledge source. 725 markdown notes across client briefs, research, prompts, and agent specs. Indexed via Obsidian MCP tool.',
-    screen:null},
-  {id:'docs',label:'Raw Documents',sub:'PDF · DOCX · MD',x:80,y:180,w:140,h:52,fill:'rgba(129,140,248,.1)',stroke:'#818cf8',layer:'ingest',
-    desc:'External documents ingested on demand — PDFs, DOCX proposals, client briefs — chunked and merged into the ChromaDB collection.',
-    screen:null},
-  {id:'runs',label:'Run History',sub:'47 sessions · SQLite',x:80,y:280,w:140,h:52,fill:'rgba(45,212,191,.1)',stroke:'#2dd4bf',layer:'ingest',
-    desc:'Every agent run logged to SQLite with prompt, output, token count, and duration. Used as episodic memory for session continuity.',
-    screen:null},
+  // Column 1: sources (ingest)
+  {id:'vault',label:'Obsidian vault',sub:'9,689 docs',x:20,y:60,w:128,h:52,fill:'rgba(167,139,250,.12)',stroke:'#a78bfa',layer:'ingest',
+    desc:'One physical Obsidian vault plus project memory. Every chunk carries a vault id: hermes-os, claude-antigravity, enterprise-langgraph or shared.'},
+  {id:'mem',label:'Agent memory',sub:'curated notes',x:20,y:160,w:128,h:52,fill:'rgba(129,140,248,.1)',stroke:'#818cf8',layer:'ingest',
+    desc:'Curated memory notes and agent decision logs. They are weighted above vendored docs (x1.6 and x1.4) so first-party knowledge wins ties.'},
+  {id:'indexer',label:'Indexer',sub:'every 15 min',x:20,y:260,w:128,h:52,fill:'rgba(45,212,191,.1)',stroke:'#2dd4bf',layer:'ingest',
+    desc:'Re-indexes every 15 minutes in batches of 100 chunks. Files with an unchanged modified time and SHA-1 are skipped, so only edited notes are re-embedded.'},
 
-  // Row 2: Processing
-  {id:'chunk',label:'Chunker',sub:'512 tok · 64 overlap',x:290,y:80,w:140,h:52,fill:'rgba(167,139,250,.1)',stroke:'#a78bfa',layer:'embed',
-    desc:'LangChain RecursiveCharacterTextSplitter. 512-token chunks with 64-token overlap to preserve semantic continuity at boundaries.',
-    screen:null},
-  {id:'embed',label:'Embedding Model',sub:'text-embedding-3-small',x:290,y:180,w:140,h:52,fill:'rgba(129,140,248,.12)',stroke:'#818cf8',layer:'embed',
-    desc:'OpenAI text-embedding-3-small. 1536-dimensional vectors. ~$0.00002/1k tokens. Batch processed, cached locally for zero re-embedding on unchanged notes.',
-    screen:null},
-  {id:'store',label:'ChromaDB',sub:'Vector store · local',x:290,y:280,w:140,h:52,fill:'rgba(45,212,191,.12)',stroke:'#2dd4bf',layer:'embed',
-    desc:'Local ChromaDB collection. Persistent on disk. Cosine similarity search. Metadata filters by agent tag, date, or source type.',
-    screen:null},
+  // Column 2: indexing
+  {id:'chunker',label:'Chunker',sub:'~750 tok chunks',x:170,y:60,w:128,h:52,fill:'rgba(167,139,250,.1)',stroke:'#a78bfa',layer:'embed',
+    desc:'Splits on markdown headings (ignoring # inside code fences), merges small sections and windows long ones. Title and heading are prepended before embedding.'},
+  {id:'embed',label:'Embedder',sub:'768d · local first',x:170,y:160,w:128,h:52,fill:'rgba(129,140,248,.12)',stroke:'#818cf8',layer:'embed',
+    desc:'nomic-embed-text on local Ollama first (free, on the GPU); text-embedding-3-small through OpenRouter as fallback, at the same 768 dimensions so vectors stay comparable.'},
+  {id:'store',label:'SQLite',sub:'sqlite-vec + FTS5',x:170,y:260,w:128,h:52,fill:'rgba(45,212,191,.12)',stroke:'#2dd4bf',layer:'embed',
+    desc:'One SQLite file holds 35,656 chunks with sqlite-vec for vectors and FTS5 for BM25 keyword search. No separate vector database to run.'},
 
-  // Row 3: Retrieval
-  {id:'query',label:'Query Encoder',sub:'Semantic similarity',x:500,y:80,w:140,h:52,fill:'rgba(244,114,182,.1)',stroke:'#f472b6',layer:'retrieve',
-    desc:'User query encoded with same embedding model. Cosine similarity against ChromaDB. Top-k=5 retrieved with confidence scores.',
-    screen:null},
-  {id:'rerank',label:'Reranker',sub:'Cross-encoder filter',x:500,y:180,w:140,h:52,fill:'rgba(251,191,36,.1)',stroke:'#fbbf24',layer:'retrieve',
-    desc:'Cross-encoder reranking filters false positives. LangChain ContextualCompressionRetriever removes irrelevant chunks before injection.',
-    screen:null},
+  // Column 3: retrieval and scope
+  {id:'bm25',label:'BM25',sub:'FTS5 · top 30',x:320,y:60,w:128,h:52,fill:'rgba(244,114,182,.1)',stroke:'#f472b6',layer:'retrieve',
+    desc:'Keyword search returns 30 candidates. It catches exact names, IDs and error strings that embeddings blur.'},
+  {id:'knn',label:'Vector KNN',sub:'cosine · top 30',x:320,y:160,w:128,h:52,fill:'rgba(244,114,182,.1)',stroke:'#f472b6',layer:'retrieve',
+    desc:'Nearest neighbours over 768-dimension vectors, 30 candidates. A hit closer than 0.65 cosine distance counts as on-topic for automatic injection.'},
+  {id:'scope',label:'Vault scope',sub:'per-caller filter',x:320,y:260,w:128,h:52,fill:'rgba(251,191,36,.1)',stroke:'#fbbf24',layer:'scope',
+    desc:'Each caller searches only its own vault unless it explicitly opts in to cross-vault search. Scoped queries over-fetch, then drop other vaults. The sales agent sees shared knowledge plus its Sales and Leads folders only.'},
 
-  // Row 4: Generation
-  {id:'claude',label:'Claude API',sub:'claude-haiku-4-5',x:500,y:280,w:140,h:52,fill:'rgba(167,139,250,.14)',stroke:'#a78bfa',layer:'generate',
-    desc:'Augmented context injected into system prompt alongside ConversationBufferMemory (last 10 turns). claude-haiku-4-5 for speed and cost.',
-    screen:null},
+  // Column 4: fusion and augmentation
+  {id:'rrf',label:'RRF fusion',sub:'k = 60 · weighted',x:470,y:60,w:128,h:52,fill:'rgba(251,191,36,.12)',stroke:'#fbbf24',layer:'retrieve',
+    desc:'Reciprocal rank fusion (k = 60) merges both lists. Source weights lift curated notes and push vendored docs down (x0.5).'},
+  {id:'budget',label:'Budget',sub:'max 2 per note',x:470,y:160,w:128,h:52,fill:'rgba(129,140,248,.12)',stroke:'#818cf8',layer:'augment',
+    desc:'No more than 2 chunks per note, so one file cannot crowd out the rest, then trimmed to a token budget (1,200 tokens for agent briefs).'},
+  {id:'inject',label:'Inject',sub:'user turn + cites',x:470,y:260,w:128,h:52,fill:'rgba(167,139,250,.14)',stroke:'#a78bfa',layer:'augment',
+    desc:'Retrieved notes are appended to the current user turn with numbered citations, never the system prompt, so the cached prompt prefix stays intact and prompt caching keeps working.'},
 
-  // Memory constellation node
-  {id:'memory',label:'Memory Graph',sub:'3D constellation · Three.js',x:290,y:370,w:180,h:52,fill:'rgba(129,140,248,.15)',stroke:'#818cf8',layer:'memory',
-    desc:'React Three Fiber force-directed graph of all project nodes, prompt links, and decision edges. Live in Hermes OS.',
-    screen:{url:'/slides/hermes-os/Screenshot 2026-05-24 090913.png',title:'Memory — Semantic Vector Map'}},
-
-  // NotebookLM
-  {id:'nlm',label:'NotebookLM',sub:'Audio · Slides · Mindmap',x:500,y:370,w:180,h:52,fill:'rgba(244,114,182,.12)',stroke:'#f472b6',layer:'notebooklm',
-    desc:'Selected vault notes sent to NotebookLM via MCP. Generates audio briefings, slide decks, infographics, and mind maps for client-facing output.',
-    screen:{url:'/slides/hermes-os/Screenshot 2026-05-24 091343.png',title:'Knowledge Base — 3D Constellation'}},
+  // Column 5: generation and evaluation
+  {id:'gate',label:'Model gateway',sub:'tier + fallback',x:620,y:60,w:128,h:52,fill:'rgba(167,139,250,.14)',stroke:'#a78bfa',layer:'generate',
+    desc:'A local router sends each request to the cheapest model tier that can handle it (Claude, OpenRouter models or local Ollama) and falls back when a provider fails.'},
+  {id:'nlm',label:'NotebookLM',sub:'deep answers',x:620,y:160,w:128,h:52,fill:'rgba(244,114,182,.12)',stroke:'#f472b6',layer:'generate',
+    desc:'Questions that need depth go to NotebookLM through a deep-ask tool, over notebooks synced from the vault each night.'},
+  {id:'evals',label:'Eval gate',sub:'recall 0.82',x:620,y:260,w:128,h:52,fill:'rgba(52,211,153,.12)',stroke:'#34d399',layer:'eval',
+    desc:'A 50-query gold set runs before demos and merges, scoring recall@6, MRR and cross-vault leakage. First baseline: recall 0.82 with zero leakage. Gate: recall >= 0.8 and no leaks.'},
 ];
 
 const EDGES = [
-  ['vault','chunk'],['docs','chunk'],['runs','store'],
-  ['chunk','embed'],['embed','store'],
-  ['store','query'],['query','rerank'],['rerank','claude'],
-  ['embed','memory'],['store','nlm'],
+  ['vault','chunker'],['mem','chunker'],['indexer','store'],
+  ['chunker','embed'],['embed','store'],
+  ['store','bm25'],['store','knn'],['store','scope'],
+  ['bm25','rrf'],['knn','rrf'],['scope','rrf'],
+  ['rrf','budget'],['budget','inject'],
+  ['inject','gate'],['gate','nlm'],['rrf','evals'],
 ];
 
 let activeLayer = 'ingest';
@@ -284,7 +282,7 @@ let activeNode = null;
 
 function renderSVG() {
   const svg = document.getElementById('psvg');
-  const W = svg.clientWidth || 760, H = svg.clientHeight || 440;
+  const W = 760, H = 440; // draw in viewBox units; the viewBox scales to the panel
   svg.innerHTML = '';
 
   const ns = 'http://www.w3.org/2000/svg';
@@ -301,11 +299,17 @@ function renderSVG() {
     const fn = NODES.find(n=>n.id===f);
     const tn = NODES.find(n=>n.id===t);
     if (!fn||!tn) return;
-    const fx = sx(fn.x + fn.w), fy = sy(fn.y + fn.h/2);
-    const tx = sx(tn.x), ty = sy(tn.y + tn.h/2);
-    const mx = (fx + tx)/2;
     const path = document.createElementNS(ns,'path');
-    path.setAttribute('d',`M${fx},${fy} C${mx},${fy} ${mx},${ty} ${tx},${ty}`);
+    if (fn.x === tn.x) {
+      // Same column: straight line from the bottom of one node to the top of the next.
+      const cx = sx(fn.x + fn.w/2);
+      path.setAttribute('d',`M${cx},${sy(fn.y + fn.h)} L${cx},${sy(tn.y)}`);
+    } else {
+      const fx = sx(fn.x + fn.w), fy = sy(fn.y + fn.h/2);
+      const tx = sx(tn.x), ty = sy(tn.y + tn.h/2);
+      const mx = (fx + tx)/2;
+      path.setAttribute('d',`M${fx},${fy} C${mx},${fy} ${mx},${ty} ${tx},${ty}`);
+    }
     path.setAttribute('fill','none');
     path.setAttribute('stroke',activeLayer && fn.layer===activeLayer?'rgba(167,139,250,.5)':'rgba(255,255,255,.07)');
     path.setAttribute('stroke-width','1.5');
@@ -334,7 +338,7 @@ function renderSVG() {
     label.setAttribute('y', sy(node.y + node.h/2 - 6));
     label.setAttribute('text-anchor','middle');
     label.setAttribute('fill', dimmed ? 'rgba(255,255,255,.2)' : 'rgba(237,232,255,.9)');
-    label.setAttribute('font-size', Math.floor(11 * scaleX * 1.3));
+    label.setAttribute('font-size', 13);
     label.setAttribute('font-weight','700');
     label.setAttribute('font-family','Segoe UI,system-ui,sans-serif');
     label.textContent = node.label;
@@ -344,7 +348,7 @@ function renderSVG() {
     sub.setAttribute('y', sy(node.y + node.h/2 + 10));
     sub.setAttribute('text-anchor','middle');
     sub.setAttribute('fill', dimmed ? 'rgba(255,255,255,.1)' : 'rgba(167,139,250,.6)');
-    sub.setAttribute('font-size', Math.floor(9 * scaleX * 1.3));
+    sub.setAttribute('font-size', 9.5);
     sub.setAttribute('font-family','Courier New,monospace');
     sub.textContent = node.sub;
 
@@ -356,7 +360,7 @@ function renderSVG() {
 function selectNode(node) {
   activeNode = node.id;
   document.getElementById('statusText').textContent = node.label + ' — ' + node.desc;
-  if (node.screen) {
+  if (node.screen) { // no node has a screenshot now; panel kept for future use
     const panel = document.getElementById('screenPanel');
     document.getElementById('spImg').src = node.screen.url;
     document.getElementById('spTitle').textContent = node.screen.title;
@@ -382,38 +386,39 @@ function focusLayer(layer, el) {
 }
 
 // Query simulator
+// Illustrative results only: the live index is private. Scores are fused RRF scores.
 const MOCK_RESULTS = {
   default: [
-    {score:'0.94',text:'Agent memory is stored as tagged Obsidian notes with backlinks to source prompts and run IDs.',source:'agents/memory-spec.md'},
-    {score:'0.89',text:'ChromaDB collection "hermes-vault" persists between sessions. Re-indexing triggered on vault change.',source:'infra/chroma-config.md'},
-    {score:'0.82',text:'Retrieval uses cosine similarity. Top-5 chunks reranked by cross-encoder before injection.',source:'rag/retrieval-design.md'},
+    {score:'0.046',text:'Hybrid retrieval: BM25 (FTS5) plus vector KNN (sqlite-vec), fused with reciprocal rank fusion and capped per file.',source:'hermes-hub/src/lib/rag/retrieve.ts'},
+    {score:'0.039',text:'Embeddings run on local nomic-embed-text first, with text-embedding-3-small through OpenRouter as the fallback.',source:'master-os/docs/hub-memory.md'},
+    {score:'0.031',text:'Retrieved notes are appended to the current user turn only, so the cached prompt prefix stays intact.',source:'master-os/AGENTS.md'},
   ],
-  ga4: [
-    {score:'0.96',text:'GA4 conversion events: purchase, add_to_cart, begin_checkout. All three required for Smart Bidding.',source:'clients/ozbarbers-ga4-setup.md'},
-    {score:'0.91',text:'DebugView active on OzBarbers property. Disable before campaign launch to clean production data.',source:'clients/ozbarbers-audit.md'},
-    {score:'0.84',text:'Bloom & Wild: 5/5 events firing. ROAS 2.4x. Full ecommerce funnel tracked post-implementation.',source:'clients/bloom-wild-report.md'},
+  scope: [
+    {score:'0.048',text:'Search defaults to the caller\'s own vault; cross-vault reads must be explicit.',source:'master-os/AGENTS.md'},
+    {score:'0.041',text:'Leakage gate: every golden question is also asked from every other vault, and any hit from the wrong vault fails the run.',source:'evals/README.md'},
+    {score:'0.033',text:'The sales agent sees shared knowledge plus its Sales and Leads folders, nothing else.',source:'hermes-hub/src/lib/rag/retrieve.ts'},
   ],
-  agent: [
-    {score:'0.97',text:'Severus-Gateway routes all requests through permission matrix. No agent bypasses quality gates.',source:'agents/pantheon-manifest.md'},
-    {score:'0.93',text:'Analytics agent specialises in GA4 setup, GTM, conversion tracking, and DebugView verification.',source:'agents/analytics-spec.md'},
-    {score:'0.87',text:'Proposer agent generates scoped proposals from brief JSON. Output: markdown → PDF → Gmail.',source:'agents/proposer-spec.md'},
+  evals: [
+    {score:'0.050',text:'Baseline 8 Dec 2026: n = 50 queries, recall 0.82, leakage 0, all hybrid.',source:'evals/README.md'},
+    {score:'0.042',text:'Gate: recall at or above 0.8 and zero leakage, or the eval run exits non-zero.',source:'evals/README.md'},
+    {score:'0.034',text:'Goldens have no second labeller, so recall is a regression signal rather than an absolute score.',source:'evals/README.md'},
   ],
 };
 
 function runQuery() {
   const q = document.getElementById('queryInput').value.toLowerCase().trim();
   if (!q) return;
-  const results = q.includes('ga4') || q.includes('analytics') || q.includes('google')
-    ? MOCK_RESULTS.ga4
-    : q.includes('agent') || q.includes('permission') || q.includes('memory')
-    ? MOCK_RESULTS.agent
+  const results = /vault|scope|leak|permission|access|agent/.test(q)
+    ? MOCK_RESULTS.scope
+    : /eval|recall|test|gold|score|baseline/.test(q)
+    ? MOCK_RESULTS.evals
     : MOCK_RESULTS.default;
   const container = document.getElementById('queryResults');
   container.innerHTML = '';
   results.forEach((r, i) => {
     const div = document.createElement('div');
     div.className = 'qr-item';
-    div.innerHTML = `<div class="qr-score">similarity: ${r.score}</div><div class="qr-text">${r.text}</div><div class="qr-source">${r.source}</div>`;
+    div.innerHTML = `<div class="qr-score">fused score: ${r.score}</div><div class="qr-text">${r.text}</div><div class="qr-source">${r.source}</div>`;
     container.appendChild(div);
     setTimeout(() => div.classList.add('show'), 80 + i * 100);
   });
