@@ -170,13 +170,13 @@
         </header>
 
         <!-- MAIN HERO HEADER -->
-        <section class="px-12 pt-10 pb-8 flex justify-between items-end">
+        <section class="px-6 md:px-12 pt-10 pb-8 flex flex-col md:flex-row gap-6 md:justify-between md:items-end">
             <div class="max-w-2xl">
-                <h1 class="font-headline text-[4.8rem] font-bold tracking-tighter leading-[0.85] text-on-surface uppercase">
+                <h1 class="font-headline text-[3rem] md:text-[4.8rem] font-bold tracking-tighter leading-[0.85] text-on-surface uppercase">
                     IDRIS-MICHAEL<br/>BAKARE
                 </h1>
             </div>
-            <div class="text-right flex flex-col gap-1 font-headline text-xs text-secondary-dim tracking-widest uppercase">
+            <div class="md:text-right flex flex-col gap-1 font-headline text-xs text-secondary-dim tracking-widest uppercase break-all md:break-normal">
                 <p>London, UK | <a href="mailto:Idris.Bakare92@outlook.com" class="hover:text-primary">Idris.Bakare92@outlook.com</a></p>
                 <p><a href="https://www.linkedin.com/in/idrisbakare" target="_blank" rel="noopener" class="hover:text-primary">linkedin.com/in/idrisbakare</a></p>
                 <p><a href="https://github.com/Idris-Michael" target="_blank" rel="noopener" class="hover:text-primary">github.com/Idris-Michael</a></p>
@@ -195,13 +195,13 @@
                     <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
                     <h3 class="font-headline text-[10px] font-bold tracking-[0.2em] uppercase text-secondary-dim mb-4 relative z-10">Professional Summary</h3>
                     <p class="text-lg text-primary font-body italic leading-relaxed relative z-10 mb-4">
-                        "I design, build and run agentic AI systems with the controls an enterprise expects: least-privilege tool access, signed human approvals, audit logs, evaluation sets, CI/CD and infrastructure as code."
+                        "I build AI agents that do real work for real businesses, and I build them the way a careful IT or security team would want."
                     </p>
                     <p class="text-[12px] text-on-surface-variant font-body leading-relaxed relative z-10 mb-3">
-                        I built and operate an enterprise agent operations platform with 29 role-scoped agents and 169 tools, a 45-connector integration registry, and a mission-control console that compares nine AI platforms, from Amazon Bedrock AgentCore and Microsoft Copilot Studio with Foundry to Google Vertex AI, CrewAI and LangGraph, on the same reference workflows. On the go-to-market side I work in HubSpot, GA4, Google Tag Manager, Google Ads and n8n, and build AI outreach that only cites verified results.
+                        Each agent gets only the tools its role needs, a person approves anything that leaves the building, the evaluation set is written before the code, and every run leaves an audit trail. For the past two years I have run Severus Connects, my own AI automation practice, where I designed and operate an agent operations platform with 34 role-scoped agents and 169 tools. Lately that has meant running the same workflows on LangGraph, CrewAI, Amazon Bedrock and Azure AI Foundry to see where each one actually fits.
                     </p>
                     <p class="text-[12px] text-on-surface-variant font-body leading-relaxed relative z-10">
-                        I started in customer-facing roles at Vodafone and Carphone Warehouse, then spent four years at Zenith Banking Group redesigning mobile banking journeys and building a shared React component library. That shapes how I work: start from the person who has to use the system, measure before claiming anything, and publish the code. Nine of my systems are open source, with the tests and numbers behind them. Nominee, AI Next Awards Dubai (automation category).
+                        I am useful on both sides of the table. I started in customer-facing roles at Vodafone and Carphone Warehouse, then spent four years at Zenith Banking Group, where I learned how regulated organisations make decisions. Running analytics, paid media and automation for clients taught me how revenue teams actually work, so I am as comfortable in HubSpot, GA4 and Google Ads as I am in Python or LangGraph. Nine of my systems are open source, with the tests and numbers behind them. Nominee, AI Next Awards Dubai (automation category).
                     </p>
                 </div>
 
@@ -215,7 +215,7 @@
                         <div class="bg-surface-container p-5 rounded-2xl border-l-4 border-primary hover:bg-surface-container-high transition-colors">
                             <h4 class="font-headline text-sm font-bold tracking-tight text-on-surface"><a href="https://github.com/Idris-Michael/hermes-os" class="hover:underline">Enterprise Agent Operations Platform (Hermes OS)</a> <span class="font-body font-normal text-[10px] text-secondary-dim">in daily use · public edition on GitHub</span></h4>
                             <p class="font-headline text-[10px] text-primary italic mt-1 mb-2">Stack: TypeScript · Node.js · React 19 · React Flow · SQLite · Claude · Ollama · MCP · n8n</p>
-                            <p class="text-[11px] text-on-surface-variant font-body leading-relaxed">A central orchestrator dispatching 169 tools to 29 role-scoped agents, each with its own model, tool allowlist and fallback chain, with loop guardrails, token budgets and run traces. A mission-control console covers a live operations map, a 46-tool GTM engineering stack across nine stages and nine AI platforms compared on six reference workflows; controls are live only where an API exists, approvals stream live, and any play can be dry-run before anything is connected. 45-connector registry, 219 documented workflows for seven industries, hybrid retrieval over 9,600+ documents, HMAC-signed phone approvals, CSRF and origin checks, 48 test suites and 153 browser checks.</p>
+                            <p class="text-[11px] text-on-surface-variant font-body leading-relaxed">A central orchestrator hands 169 tools to 34 role-scoped agents, each with its own model, tool allowlist and fallback chain, with loop guardrails, token budgets and run traces. Red-team, routing and retrieval evals gate every demo or merge (first baseline: 8/8 attacks blocked, 10/10 routing cases in band, recall 0.82 with zero cross-vault leakage), and an LLM spend summary counts only measured costs. A mission-control console covers a live operations map, a 46-tool GTM engineering stack across nine stages and nine AI platforms compared on six reference workflows; controls are live only where an API exists, approvals stream live, and any play can be dry-run before anything is connected. 45-connector registry, 219 documented workflows for seven industries, hybrid retrieval over 9,600+ documents, HMAC-signed phone approvals, CSRF and origin checks, 48 test suites and 153 browser checks.</p>
                         </div>
 
                         <!-- Project 0d: open source -->
@@ -283,14 +283,16 @@
                                 <span class="font-headline text-[10px] text-on-surface-variant py-1 px-3 bg-surface-container-highest uppercase tracking-wider rounded-full whitespace-nowrap">2024 — Present</span>
                             </div>
                             <ul class="list-disc pl-5 text-[11px] text-on-surface-variant font-body leading-relaxed mt-4 space-y-2 marker:text-primary/50">
-                                <li>Architected an enterprise agent operations platform (TypeScript, Node.js, React): a central orchestrator dispatching 169 tools to 29 role-scoped agents, each with its own model, tool allowlist and fallback chain, with loop guardrails, per-task token budgets and full run traces.</li>
-                                <li>Built a mission-control console (React Flow, server-sent events) over a live operations map, a 46-tool GTM engineering stack and nine AI platforms (Bedrock AgentCore, Copilot Studio with Foundry, Vertex AI ADK, CrewAI, LangGraph, OpenAI and Claude agent SDKs, n8n) compared on six reference workflows.</li>
-                                <li>Designed a 45-connector integration registry (28 with a verified MCP server) and documented 219 automation workflows for seven industry operating models, including construction and IT services on Microsoft 365 and property on Google Workspace.</li>
-                                <li>Implemented defence in depth: HMAC-signed approval cards on mobile so nothing client-facing ships without sign-off, CSRF origin checks, localhost-only binding by default, rate limits and security headers; verified by 48 test suites and 153 browser end-to-end checks.</li>
-                                <li>Shipped hybrid retrieval (sqlite-vec plus FTS5, reciprocal rank fusion) over 9,600+ documents, with prompt caching and per-call usage telemetry.</li>
-                                <li>Built a cost-aware model gateway across Anthropic, OpenRouter, Google Gemini, xAI, Groq and local Ollama; simple work stays on free local models and chat falls back to them when a provider fails.</li>
-                                <li>Deployed n8n pipelines for lead capture, onboarding, GA4 set-up, weekly reporting and proposals; a lead-qualification agent with code-enforced scoring; and a client stage gate from intake to invoice with every outgoing document approved by a person.</li>
-                                <li>Wrote a custom MCP server for image and video generation, connected agents to n8n, Obsidian and NotebookLM, and automated on-demand A100 GPU provisioning and teardown.</li>
+                                <li>Designed and run an enterprise agent operations platform (TypeScript, Node.js, React). A central orchestrator hands 169 tools to 34 role-scoped agents, each with its own model, tool allowlist and fallback chain, plus loop guardrails, per-task token budgets and full run traces.</li>
+                                <li>Made evaluation a release gate rather than an afterthought: promptfoo red-team and routing suites and a retrieval gold set run before every demo or merge. First baseline: 8 of 8 attacks blocked, 10 of 10 routing cases in band, and recall of 0.82 with zero cross-vault leakage over 50 queries.</li>
+                                <li>Built hybrid retrieval (sqlite-vec plus FTS5, reciprocal rank fusion) over 9,600+ documents, split into separate knowledge vaults so each agent searches only what its role allows. Retrieved notes are added to the user turn, which keeps the cached prompt prefix intact.</li>
+                                <li>Kept risky capabilities behind code, not good intentions: shell commands need a signed approval unless read-only, an uncensored model runs in an isolated worker that is off by default, and an 800+ skill security pack is limited to one security agent, with a test that fails the build if that changes.</li>
+                                <li>Built a cost-aware model gateway across Anthropic, OpenRouter, Google Gemini, xAI, Groq and local Ollama, with a local router that keeps simple work on free models. Added LLM FinOps: a spend summary that counts only measured costs, nightly snapshots and an alert at 80% of the monthly budget.</li>
+                                <li>Built a cross-platform agent parity harness that runs one approval workflow on LangGraph, CrewAI, Amazon Bedrock AgentCore and Azure AI Foundry (cloud engines tested offline), scores each with DeepEval, reports through a Power BI semantic model and exposes results in Microsoft 365 Copilot as a declarative agent. 53 tests, 98% coverage.</li>
+                                <li>Built two Claude-on-Bedrock systems with a coordinator and subagents: a knowledge mesh where Claude Code (through the AWS MCP server) and the agent crew share one Bedrock Knowledge Base (offline evals: 12/12 grounded, 4/4 unknowns refused, 5/5 approval checks; 46 tests), and a GTM engine that filters on ideal customer profile before any model call, checks every claim with a grounding critic and queues outreach for approval (61 tests).</li>
+                                <li>Built a mission-control console (React Flow, server-sent events) over a live operations map, a 46-tool GTM engineering stack and nine AI platforms compared on six reference workflows; controls are live only where an API exists.</li>
+                                <li>Designed a 45-connector integration registry (28 with a verified MCP server), documented 219 automation workflows for seven industry operating models, and deployed n8n pipelines for lead capture, onboarding, GA4 set-up, reporting and proposals, with every outgoing document approved by a person.</li>
+                                <li>Locked the platform down with HMAC-signed mobile approval cards, CSRF origin checks, localhost-only binding, rate limits and security headers, verified by 48 test suites and 153 browser end-to-end checks.</li>
                                 <li>Delivered automation, analytics and paid media work for clients who trust me with live accounts; raised up to £20k in funding.</li>
                             </ul>
                         </div>
@@ -328,15 +330,15 @@
                     <div class="space-y-4 relative z-10">
                         <div>
                             <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface mb-1">Agentic AI & LLMs:</h4>
-                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">AI agents · multi-agent orchestration · LangGraph · LangChain · Model Context Protocol (MCP) · tool calling · RAG · hybrid search (pgvector, sqlite-vec, FTS5) · human-in-the-loop approval · prompt engineering · prompt caching · model routing · Claude API · Claude Code · OpenRouter · Ollama</p>
+                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">AI agents · multi-agent orchestration (coordinator and subagents) · LangGraph · LangChain · CrewAI · Claude Agent SDK · Model Context Protocol (MCP) · tool calling · RAG · hybrid search (pgvector, sqlite-vec, FTS5) · context engineering · prompt caching · human-in-the-loop approval · model routing · Claude API · Claude Code · OpenRouter · Ollama</p>
                         </div>
                         <div>
                             <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface mb-1">Enterprise AI platforms:</h4>
-                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">Microsoft Copilot Studio (AB-620 candidate) · Azure AI Search and Bedrock Knowledge Bases adapters · reference architectures across Bedrock AgentCore, Microsoft Foundry, Vertex AI ADK, CrewAI, LangGraph, OpenAI Agents SDK and Claude Agent SDK</p>
+                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">Amazon Bedrock (Claude on Bedrock, Knowledge Bases, AgentCore) · Azure AI Foundry · Azure AI Search · Microsoft 365 Copilot declarative agents · Microsoft Copilot Studio · Google Vertex AI ADK · OpenAI Agents SDK · Entra ID scopes</p>
                         </div>
                         <div>
-                            <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface mb-1">Evaluation & responsible AI:</h4>
-                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">Gold evaluation sets fixed before the code · held-out benchmarks · refusal testing · hallucination controls · guardrails · red-team attack suites · run tracing</p>
+                            <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface mb-1">Evaluation, LLMOps & FinOps:</h4>
+                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">Evaluation-driven development · gold sets fixed before the code · promptfoo · DeepEval · recall@k and MRR · held-out benchmarks · refusal and grounding tests · red-team suites as CI gates · guardrails · run tracing · LLM cost tracking and budget alerts · Power BI (PBIP, TMDL, DAX)</p>
                         </div>
                         <div>
                             <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface mb-1">GTM engineering & RevOps:</h4>
@@ -348,11 +350,15 @@
                         </div>
                         <div>
                             <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface mb-1">Cloud, DevOps & security:</h4>
-                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">Docker · Terraform (Azure, AWS) · GitHub Actions CI/CD · Semgrep · Gitleaks · Dependabot · Vercel · PM2 · JWT scopes · HMAC signing · role-based access in SQL · SSRF and CSRF protection · audit logs</p>
+                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">Docker · Terraform (Azure, AWS) · GitHub Actions CI/CD · Semgrep · Gitleaks · Dependabot · Vercel · PM2 · JWT scopes · HMAC signing · least-privilege tool access · role-based access in SQL · prompt-injection and tool-poisoning testing · SSRF and CSRF protection · audit logs</p>
+                        </div>
+                        <div>
+                            <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface mb-1">How I work:</h4>
+                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">Test-driven and evaluation-driven · spec first, with ADRs · offline-first builds with mock adapters, so CI never needs cloud credentials · safety rules in code, not prompts · no number published until it is measured · small conventional commits · 94–98% test coverage</p>
                         </div>
                         <div>
                             <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface mb-1">Design & delivery:</h4>
-                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">Figma · design systems · WCAG 2.1 AA · ADRs · security questionnaires · IBM Enterprise Design Thinking · client discovery</p>
+                            <p class="text-[10px] text-on-surface-variant font-body leading-relaxed">Figma · design systems · WCAG 2.1 AA · security questionnaires · IBM Enterprise Design Thinking · client discovery · plain-English updates for non-technical clients</p>
                         </div>
                     </div>
                 </div>
@@ -363,14 +369,6 @@
                     <h3 class="font-headline text-[10px] font-bold tracking-[0.2em] uppercase text-secondary-dim mb-4 relative z-10">Education & Certifications</h3>
                     
                     <div class="space-y-4 relative z-10">
-                        <div class="border-l-2 border-primary/30 pl-3">
-                            <div class="flex justify-between items-start">
-                                <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface">Microsoft</h4>
-                                <span class="font-headline text-[9px] text-secondary-dim italic whitespace-nowrap ml-2">Dec 2026</span>
-                            </div>
-                            <p class="text-[10px] text-on-surface-variant font-body mt-1">AI Agent Builder Associate (AB-620): exam booked</p>
-                        </div>
-
                         <div class="border-l-2 border-primary/30 pl-3">
                             <div class="flex justify-between items-start">
                                 <h4 class="font-headline text-[11px] font-bold tracking-tight text-on-surface">Google / Coursera</h4>
