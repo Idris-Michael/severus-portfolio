@@ -37,7 +37,9 @@ export const EVALS: EvalRow[] = [
   { suite: 'Lead to Proposal', href: 'https://github.com/Idris-Michael/lead-to-proposal', checks: 'Resilience with 60% of HubSpot calls refused', set: '20 leads', result: '20/20', detail: 'completed, against 8/20 for the n8n version' },
   { suite: 'LLM Tier Router', href: 'https://github.com/Idris-Michael/llm-tier-router', checks: 'Cost against task success when routing to the cheapest capable model', set: '115 code-graded tasks', result: '91%', detail: 'cheaper, at 92% vs 100% success' },
   { suite: 'Tracking Audit', href: 'https://github.com/Idris-Michael/tracking-audit', checks: 'Tag verdicts against hand-read network captures', set: '8 audited sites', result: '8/8', detail: 'verdicts matched' },
-  { suite: 'Claude on Bedrock mesh', checks: 'Grounding, unknown questions, human approval (offline, not yet public)', set: '21 checks', result: '21/21', detail: '12 grounded, 4 refused, 5 approvals' },
+  { suite: 'Claude on Bedrock mesh', href: 'https://github.com/Idris-Michael/enterprise-bedrock-claude-mesh', checks: 'Grounding, unknown questions, human approval (offline)', set: '21 checks', result: '21/21', detail: '12 grounded, 4 refused, 5 approvals' },
+  { suite: 'Agent parity harness', href: 'https://github.com/Idris-Michael/enterprise-agent-parity', checks: 'Tool order, approval before any CRM write and grounded prices on LangGraph, CrewAI, Bedrock AgentCore and Azure Foundry (cloud engines offline)', set: '80 runs · DeepEval', result: '1.0', detail: 'on all three metrics' },
+  { suite: 'GTM engine', href: 'https://github.com/Idris-Michael/severus-connects-gtm-engine', checks: 'Routing, zero spend on filtered leads, grounding, tampered drafts, injection, approval expiry', set: '15 sample leads · 2 engines', result: '6/6', detail: 'checks passed on both engines (offline)' },
 ];
 
 export interface Guardrail {
