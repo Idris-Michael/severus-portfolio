@@ -21,6 +21,20 @@ export interface RecentProject {
 
 export const RECENT_PROJECTS: RecentProject[] = [
   {
+    title: 'Severus Connects GTM Engine',
+    tag: 'Open source · GTM engineering',
+    year: '2026',
+    role: 'Design + engineering',
+    stack: ['Python', 'Claude on Bedrock', 'HubSpot', 'n8n', 'Terraform'],
+    desc: 'A go-to-market engine that scores public buying signals by named rules before any model is called, qualifies leads into HubSpot, drafts outreach through a researcher, builder and grounding critic, and holds every send in an approval queue. On a live HubSpot test account: 20 of 20 verdicts matched and no duplicate deals. Offline evals pass 6 of 6 checks on both engines; 61 tests. The Bedrock outbound path has only been run offline, and the approval card in the film is illustrative.',
+    img: 'videos/gtm-engine-poster.webp',
+    video: 'videos/gtm-engine.mp4',
+    poster: 'videos/gtm-engine-poster.webp',
+    href: 'https://github.com/Idris-Michael/severus-connects-gtm-engine',
+    cta: 'View on GitHub',
+    cvBullet: 'Built and open-sourced a GTM engine (Python, Claude Managed Agents on Bedrock, HubSpot, n8n): rule-based signal scoring before any model call, a grounding critic on every draft and an approval queue before any send. Live HubSpot test account: 20/20 verdicts matched, 0 duplicate deals; offline evals 6/6 on both engines; 61 tests.',
+  },
+  {
     title: 'Support Knowledge Assistant',
     tag: 'Open source · Applied AI',
     year: '2026',

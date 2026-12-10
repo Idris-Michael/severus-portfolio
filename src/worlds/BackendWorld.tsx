@@ -27,11 +27,13 @@ const TOOLS = [
   { title: 'VideoDB Auto-Clipper', desc: 'Automated long-form to short-form clipping pipeline.', href: 'https://github.com/Idris-Michael/videodb-auto-clipper' },
 ];
 
-const VIDEOS = [
-  { num: '01', src: '/demo-4.mp4', title: 'Severus OS — Mission Control', desc: 'Full walkthrough of the Overwatch dashboard: live kanban, agent registry, swarm runner.' },
-  { num: '02', src: '/demo-2.mp4', title: 'Multi-Agent Campaign Audit', desc: 'GA4, creative, and compliance auditors running in parallel on a live campaign.' },
-  { num: '03', src: '/demo-3.mp4', title: 'System Architecture Walkthrough', desc: 'How a client request moves from trigger to output across the agent stack.' },
-  { num: '04', src: '/portswigger-demo.mp4', title: 'AI Legal Pioneer', desc: 'The dual-LLM contract review pipeline in action. PortSwigger competition submission.' },
+const VIDEOS: { num: string; src: string; poster?: string; portrait?: boolean; title: string; desc: string }[] = [
+  { num: '01', src: '/videos/gtm-engine.mp4', poster: '/videos/gtm-engine-poster.webp', title: 'GTM Engine: case file (16:9)', desc: 'Signal capture, qualification into HubSpot, grounded outbound and the approval gate. HubSpot results are from a live test account; the approval card is illustrative.' },
+  { num: '02', src: '/videos/gtm-engine-portrait.mp4', poster: '/videos/gtm-engine-portrait-poster.webp', portrait: true, title: 'GTM Engine: case file (4:5)', desc: 'The same film cut for portrait feeds.' },
+  { num: '03', src: '/demo-4.mp4', title: 'Severus OS — Mission Control', desc: 'Full walkthrough of the Overwatch dashboard: live kanban, agent registry, swarm runner.' },
+  { num: '04', src: '/demo-2.mp4', title: 'Multi-Agent Campaign Audit', desc: 'GA4, creative, and compliance auditors running in parallel on a live campaign.' },
+  { num: '05', src: '/demo-3.mp4', title: 'System Architecture Walkthrough', desc: 'How a client request moves from trigger to output across the agent stack.' },
+  { num: '06', src: '/portswigger-demo.mp4', title: 'AI Legal Pioneer', desc: 'The dual-LLM contract review pipeline in action. PortSwigger competition submission.' },
 ];
 
 export function BackendWorld({ onSwitch }: { onSwitch?: () => void }) {
@@ -152,7 +154,7 @@ export function BackendWorld({ onSwitch }: { onSwitch?: () => void }) {
             <Reveal key={v.num} delay={i * 70}>
               <div className="rounded-2xl overflow-hidden h-full" style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>
                 <div className="relative aspect-video" style={{ background: '#000' }}>
-                  <video src={v.src} controls preload="metadata" playsInline className="w-full h-full object-cover">
+                  <video src={v.src} poster={v.poster} controls preload="metadata" playsInline className={v.portrait ? "w-full h-full object-contain" : "w-full h-full object-cover"}>
                     <track kind="captions" src="" srcLang="en" label="English captions" default />
                   </video>
                   <span className="absolute top-3 left-3 font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded pointer-events-none" style={{ color: ACCENT, background: 'rgba(0,0,0,0.6)' }}>Demo {v.num}</span>
