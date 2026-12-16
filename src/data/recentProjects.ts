@@ -21,6 +21,20 @@ export interface RecentProject {
 
 export const RECENT_PROJECTS: RecentProject[] = [
   {
+    title: 'Contract Review Pipeline',
+    tag: 'Open source · Legal tech',
+    year: '2026',
+    role: 'Design + engineering',
+    stack: ['Python', 'Claude', 'Ollama', 'Microsoft Foundry', 'Amazon Bedrock'],
+    desc: 'An NDA review a law firm can audit. Claude reviews each clause against the firm’s playbook, a local model from a different family reviews it again without seeing the first answers, the stricter answer wins, and code, not the models, decides what goes to a lawyer. Client names become placeholders before any model call and every decision goes on a hash-chained log. Two live runs on 8 synthetic NDAs: no clause approved that a lawyer would have stopped, every quote found word for word, and a planted instruction to the AI caught. Measured cost per NDA: $0.022 on our own stack, $0.028 on Microsoft, $0.031 on AWS in London. Includes a static review portal for lawyers.',
+    img: 'videos/contract-review-pipeline-poster.webp',
+    video: 'videos/contract-review-pipeline.mp4',
+    poster: 'videos/contract-review-pipeline-poster.webp',
+    href: 'https://github.com/Idris-Michael/contract-review-pipeline',
+    cta: 'View on GitHub',
+    cvBullet: 'Built and open-sourced a dual-model NDA review pipeline (Python, Claude, local Qwen via Ollama, adapters for Microsoft Foundry and Amazon Bedrock): blind second review, stricter answer wins, routing decided in code, pseudonymisation before any model call and a hash-chained audit log. Two live runs on 8 synthetic NDAs: 0 clauses wrongly approved, 100% of quotes verified; measured $0.022 per NDA locally vs $0.028 on Microsoft and $0.031 on AWS London.',
+  },
+  {
     title: 'Severus Connects GTM Engine',
     tag: 'Open source · GTM engineering',
     year: '2026',

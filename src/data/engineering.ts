@@ -40,6 +40,7 @@ export const EVALS: EvalRow[] = [
   { suite: 'Claude on Bedrock mesh', href: 'https://github.com/Idris-Michael/enterprise-bedrock-claude-mesh', checks: 'Grounding, unknown questions, human approval (offline)', set: '21 checks', result: '21/21', detail: '12 grounded, 4 refused, 5 approvals' },
   { suite: 'Agent parity harness', href: 'https://github.com/Idris-Michael/enterprise-agent-parity', checks: 'Tool order, approval before any CRM write and grounded prices on LangGraph, CrewAI, Bedrock AgentCore and Azure Foundry (cloud engines offline)', set: '80 runs · DeepEval', result: '1.0', detail: 'on all three metrics' },
   { suite: 'GTM engine', href: 'https://github.com/Idris-Michael/severus-connects-gtm-engine', checks: 'Routing, zero spend on filtered leads, grounding, tampered drafts, injection, approval expiry', set: '15 sample leads · 2 engines', result: '6/6', detail: 'checks passed on both engines (offline)' },
+  { suite: 'Contract review pipeline', href: 'https://github.com/Idris-Michael/contract-review-pipeline', checks: 'Clauses approved that a lawyer would stop, verbatim quotes, planted prompt injection, missing clause', set: '8 synthetic NDAs · 2 live runs', result: '0', detail: 'wrongly approved in both runs; release gate is 0' },
 ];
 
 export interface Guardrail {
